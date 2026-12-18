@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Cartographer — 240 Cards, 30 Voyages, 12 Rival Captains, 6 Endings</title>
+<meta name="description" content="A complete card-duelling voyage: chart 240 cards across 30 voyages against 12 rival captains to earn 6 endings. Keyboard and mouse, offline, drawn entirely in code.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310283c'/%3E%3Cpath d='M16 3 L19 13 L29 16 L19 19 L16 29 L13 19 L3 16 L13 13 Z' fill='%23f2b63c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sea-bg" aria-hidden="true"></div>
+
+  <!-- ======= title ======= -->
+  <section id="screen-title" class="screen">
+    <div class="title-compass" id="title-compass"></div>
+    <p class="title-kicker">THE SEA WAS ERASED. YOU KEPT THE PEN.</p>
+    <h1 class="title-name">The Last<br>Cartographer</h1>
+    <p class="title-sub">Duel rival captains with chart-magic cards. Every coast you win back
+      is inked onto the one true map — lose, and the deep keeps the page.</p>
+    <div class="count-row" id="title-counts"></div>
+    <nav class="title-menu">
+      <button class="btn btn-hero" id="btn-campaign">⚓&ensp;Campaign — 30 Voyages</button>
+      <button class="btn" id="btn-daily">✦&ensp;Daily Chart</button>
+      <button class="btn" id="btn-endless">◉&ensp;Endless Abyss</button>
+      <button class="btn" id="btn-codex">≋&ensp;Codex — 240 Cards</button>
+      <button class="btn btn-ghost" id="btn-how">How to play</button>
+    </nav>
+    <div class="captain-strip" id="captain-strip"></div>
+    <p class="title-foot">Keyboard + mouse · 1–8 play a card · Space ends turn · progress saves on this device</p>
+  </section>
+
+  <!-- ======= voyage map ======= -->
+  <section id="screen-map" class="screen hidden">
+    <header class="screen-head">
+      <button class="btn btn-small" data-nav="title">← Title</button>
+      <div>
+        <h2>The Thirty Voyages</h2>
+        <p id="map-progress" class="head-sub"></p>
+      </div>
+      <div class="count-chips" id="map-counts"></div>
+    </header>
+    <div id="voyage-grid"></div>
+  </section>
+
+  <!-- ======= codex ======= -->
+  <section id="screen-codex" class="screen hidden">
+    <header class="screen-head">
+      <button class="btn btn-small" data-nav="title">← Title</button>
+      <div>
+        <h2>The Cartographer’s Codex</h2>
+        <p id="codex-progress" class="head-sub"></p>
+      </div>
+      <div class="count-chips" id="codex-counts"></div>
+    </header>
+    <div class="codex-tabs" id="codex-tabs"></div>
+    <div id="codex-grid"></div>
+    <div id="codex-endings"></div>
+  </section>
+
+  <!-- ======= battle ======= -->
+  <section id="screen-battle" class="screen hidden">
+    <header id="battle-top">
+      <div class="battle-title">✦ The Last Cartographer</div>
+      <div class="count-chips" id="battle-counts"></div>
+      <div id="battle-voyage"></div>
+      <button class="btn btn-small" id="btn-mute" title="Sound on/off">♪</button>
+      <button class="btn btn-small" id="btn-flee">Flee</button>
+    </header>
+
+    <div id="battle-main">
+      <aside id="enemy-panel"></aside>
+      <div id="field">
+        <div class="board-row" id="enemy-board"></div>
+        <div id="field-divider"></div>
+        <div class="board-row" id="player-board"></div>
+      </div>
+      <aside id="log-panel">
+        <h3>Ship’s Log</h3>
+        <div id="battle-log"></div>
+        <div id="pile-counts"></div>
+      </aside>
+    </div>
+
+    <div id="player-bar">
+      <div id="player-panel"></div>
+      <div id="hand"></div>
+      <div id="turn-controls">
+        <div id="ink-orbs"></div>
+        <button class="btn btn-hero" id="btn-end-turn">End Turn ⏎</button>
+        <div id="turn-label"></div>
+      </div>
+    </div>
+    <div id="floaters" aria-hidden="true"></div>
+    <div id="battle-banner" class="hidden"></div>
+  </section>
+
+  <!-- ======= victory / defeat ======= -->
+  <section id="screen-result" class="screen hidden"></section>
+
+  <!-- ======= how to play ======= -->
+  <div id="how-overlay" class="hidden" role="dialog" aria-label="How to play">
+    <div class="how-card">
+      <h2>How to chart a duel</h2>
+      <ul>
+        <li><b>Goal:</b> sink the rival captain’s Hull to 0 before yours goes under.</li>
+        <li><b>Ink</b> pays for cards and refills each turn, growing by 1 (max 10).</li>
+        <li><b>Vessels</b> stay on the board. Click a ready vessel (gold ring), then click a target.
+          <b>Guard</b> vessels must be attacked first; <b>Swift</b> vessels attack the turn they launch.</li>
+        <li><b>Charts</b> and <b>Relics</b> fire their effect the moment you play them.</li>
+        <li><b>Six schools</b> — Tide heals, Ember burns, Gale rushes, Stone walls, Star fates, Abyss drains.
+          240 cards in the Codex; win voyages to claim new ones for your deck.</li>
+        <li><b>Read the intent line</b> under the rival portrait: it tells you what is coming.</li>
+        <li>Keys: <b>1–8</b> play a card, <b>Space</b> ends the turn, <b>Esc</b> cancels targeting.</li>
+      </ul>
+      <button class="btn btn-hero" id="btn-how-close">To the charts</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
